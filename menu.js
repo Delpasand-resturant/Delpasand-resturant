@@ -70,6 +70,10 @@ window.MENU = {
      "available": true
     }
    ]
+  },
+  {
+   "name": "دسته‌ی جدید",
+   "items": []
   }
  ],
  "theme": {
