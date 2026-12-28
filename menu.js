@@ -1,7 +1,7 @@
 window.MENU = {
  "name": "منوی رستوران دلپسند",
  "tagline": "به رستوران دلپسند خوش آمدید. سفارش خود را انتخاب کرده و در صندوق رستوران ثبت بفرمایید",
- "phone": "02100000000",
+ "phone": "04133133666",
  "address": "تبریز، خیابان ولیعصر، جنب لبنیات پیمان",
  "instagram": "تلبتبنبنبنب",
  "currency": "تومان",
@@ -98,10 +98,10 @@ window.MENU = {
  "logo": "media/my47vaam2rd7p.png",
  "banner": "media/my47vabc6dvnt.jpg",
  "notice": "تمای غذاها 10% تخفیف خواهند داشت",
- "footerText": "بانانانتتبتبنت",
+ "footerText": "",
  "whatsapp": "تباباتباتببانبان",
  "telegram": "نانبنبنزتیت",
- "hours": "تبننبنبنبن",
+ "hours": "از 9 صبح الی 11 شب",
  "on": {
   "marquee": false,
   "openStatus": false,
@@ -117,7 +117,9 @@ window.MENU = {
   "orderWhatsapp": false,
   "order": true,
   "darkBtn": true,
-  "badges": true
+  "badges": true,
+  "footerText": false,
+  "whatsapp": false
  },
  "slides": [
   {
@@ -141,5 +143,5 @@ window.MENU = {
  },
  "wifi": {},
  "open": {},
- "map": "https://nshn.ir/XbvcCaGxV_kc"
+ "map": "https://nshn.ir/d5_bAzNuICOlRk"
 };
