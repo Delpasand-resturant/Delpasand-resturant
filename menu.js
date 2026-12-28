@@ -108,7 +108,7 @@ window.MENU = {
   "popup": false,
   "effect": false,
   "splash": true,
-  "slider": true,
+  "slider": false,
   "lang2": false,
   "anim": true,
   "share": false,
