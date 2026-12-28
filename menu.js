@@ -5,7 +5,7 @@ window.MENU = {
  "address": "تبریز، خیابان ولیعصر، جنب لبنیات پیمان",
  "instagram": "تلبتبنبنبنب",
  "currency": "تومان",
- "color": "#eda302",
+ "color": "#c18c1a",
  "categories": [
   {
    "name": "کباب",
@@ -82,18 +82,18 @@ window.MENU = {
   "radius": 20,
   "search": true,
   "bg": "#141414",
-  "card": "#2c2b2b",
+  "card": "#202020",
   "ink": "#f3efe6",
   "mute": "#a8a196",
-  "headerBg": "#c3c610",
-  "headerText": "",
   "shade": 68,
   "fontSize": 16,
   "headerSize": "m",
   "align": "center",
   "hideName": false,
   "cardStyle": "border",
-  "alignItem": "center"
+  "alignItem": "center",
+  "bg2": "#ffdbe8",
+  "bgType": "color"
  },
  "logo": "media/my47vaam2rd7p.png",
  "banner": "media/my47vabc6dvnt.jpg",
@@ -113,7 +113,11 @@ window.MENU = {
   "anim": true,
   "share": false,
   "map": true,
-  "notice": false
+  "notice": false,
+  "orderWhatsapp": false,
+  "order": true,
+  "darkBtn": true,
+  "badges": true
  },
  "slides": [
   {
@@ -136,5 +140,6 @@ window.MENU = {
   "emoji": "🍂"
  },
  "wifi": {},
- "open": {}
+ "open": {},
+ "map": "https://nshn.ir/XbvcCaGxV_kc"
 };
