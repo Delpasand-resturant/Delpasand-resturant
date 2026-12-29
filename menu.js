@@ -1,9 +1,9 @@
 window.MENU = {
  "name": "منوی رستوران دلپسند",
- "tagline": "به رستوران دلپسند خوش آمدید. سفارش خود را انتخاب کرده و به گارسون اعلام بفرمایید",
+ "tagline": "به رستوران دلپسند خوش آمدید\nسفارش خود را انتخاب کرده و به گارسون اعلام بفرمایید",
  "phone": "04133133666",
  "address": "تبریز، خیابان ولیعصر، جنب لبنیات پیمان",
- "instagram": "تلبتبنبنبنب",
+ "instagram": "https://www.instagram.com/delpasand.restaurant?evlk=MXJoMjFnYXlmc3c0ZA==",
  "currency": "تومان",
  "color": "#df910c",
  "categories": [
@@ -97,7 +97,7 @@ window.MENU = {
  "theme": {
   "roundLogo": true,
   "layout": "grid",
-  "radius": 20,
+  "radius": 13,
   "search": true,
   "bg": "#141414",
   "ink": "#f3efe6",
@@ -113,14 +113,16 @@ window.MENU = {
   "bgType": "color",
   "titleColor": "#df910c",
   "priceColor": "#df910c",
-  "card": "#231f1f"
+  "card": "#231f1f",
+  "justifyDesc": false,
+  "imageSize": 80
  },
  "logo": "media/my47vaam2rd7p.png",
  "banner": "media/my47vabc6dvnt.jpg",
  "notice": "تمای غذاها 10% تخفیف خواهند داشت",
  "footerText": "",
- "whatsapp": "تباباتباتببانبان",
- "telegram": "نانبنبنزتیت",
+ "whatsapp": "",
+ "telegram": "",
  "hours": "از 9 صبح الی 11 شب",
  "on": {
   "marquee": false,
@@ -139,7 +141,8 @@ window.MENU = {
   "darkBtn": false,
   "badges": true,
   "footerText": false,
-  "whatsapp": false
+  "whatsapp": false,
+  "telegram": false
  },
  "slides": [
   {
@@ -149,7 +152,7 @@ window.MENU = {
    "bg": "#c2571a"
   },
   {
-   "on": true,
+   "on": false,
    "title": "نوروزتان پیروز 🌱",
    "text": "سالی پر از سلامتی و شادی برایتان آرزو می‌کنیم.",
    "bg": "#2f6b4f",
