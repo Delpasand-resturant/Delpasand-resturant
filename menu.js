@@ -136,7 +136,7 @@ window.MENU = {
   "notice": false,
   "orderWhatsapp": false,
   "order": true,
-  "darkBtn": true,
+  "darkBtn": false,
   "badges": true,
   "footerText": false,
   "whatsapp": false
