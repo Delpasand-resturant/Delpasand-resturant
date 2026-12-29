@@ -265,9 +265,9 @@ function itemEditor(c, it, ii){
     var sizeBox = null;
     if(on('sizes')){
       sizeBox = el('div', {}, [el('label', {textContent:'سایزها (اختیاری؛ اگر پر شود جای قیمت اصلی را می‌گیرد)'})].concat(it.sizes.map(function(z, zi){
-        var n = el('input', {value:z.name||'', placeholder:'مثلاً بزرگ'}); n.oninput = function(){ z.name = n.value; changed() };
+        var n = el('textarea', {value:z.name||'', placeholder:'مثلاً بزرگ', rows:1}); n.oninput = function(){ z.name = n.value; changed() };
         var p = el('input', {value:z.price||'', placeholder:'قیمت', inputMode:'numeric', dir:'ltr'}); p.oninput = function(){ z.price = Number(digits(p.value))||0; changed() };
-        return el('div', {}, [box([n, p, btn('✕', function(){ it.sizes.splice(zi,1); changed(); render() }, 'del')], 'row nowrap'), en('نام سایز', z, 'name')]);
+        return el('div', {}, [box([n, p, btn('✕', function(){ it.sizes.splice(zi,1); changed(); render() }, 'del')], 'row nowrap'), en('نام سایز', z, 'name', 'area')]);
       })).concat([box([btn('+ سایز', function(){ it.sizes.push({name:'',price:0}); changed(); render() })], 'row')]));
     }
     var gallery = null;
@@ -286,7 +286,7 @@ function itemEditor(c, it, ii){
       on('discount') ? numberField('قیمت قبل از تخفیف (خط می‌خورد)', it, 'oldPrice') : null,
       sizeBox,
       check('موجود است', it, 'available'), check('پیشنهاد ویژه', it, 'featured'), check('مخفی شود', it, 'hidden'),
-      on('badges') ? field('برچسب (مثلاً: جدید، پرفروش، تند)', it, 'tag') : null, on('badges') ? en('برچسب', it, 'tag') : null,
+      on('badges') ? field('برچسب (مثلاً: جدید، پرفروش، تند)', it, 'tag', 'area') : null, on('badges') ? en('برچسب', it, 'tag', 'area') : null,
       on('images') ? media('عکس اصلی', it, 'image', 'image', 1000) : null,
       gallery,
       on('video') ? media('ویدیوی کوتاه (MP4)', it, 'video', 'video') : null,
@@ -299,7 +299,7 @@ function itemEditor(c, it, ii){
 function foodTab(){
   return data.categories.map(function(c, ci){
     return details(c, 'cat', ['دسته: ' + c.name + ' ', el('span', {textContent:'(' + c.items.length.toLocaleString('fa-IR') + ')' + (c.hidden?' • مخفی':'')})], function(){
-      return [field('نام دسته', c, 'name'), en('نام دسته', c, 'name'), field('ایموجی (اختیاری)', c, 'icon'),
+      return [field('نام دسته', c, 'name', 'area'), en('نام دسته', c, 'name', 'area'), field('ایموجی (اختیاری)', c, 'icon'),
         isOn(data,'catImages') ? media('عکس سردر دسته', c, 'image', 'image', 1200) : null,
         check('این دسته مخفی باشد', c, 'hidden'), actions(data.categories, ci, c.name)]
         .concat(c.items.map(function(it, ii){ return itemEditor(c, it, ii) }))
@@ -321,7 +321,7 @@ function eventsTab(){
   var slides = data.slides.map(function(x, i){
     return details(x, 'sub', [x.media && !isVideo(x.media) ? el('img', {src:urls[x.media]||x.media}) : null, 'پوستر: ' + (x.title || 'بدون عنوان'), el('span', {textContent:x.on === false ? ' • خاموش' : !inDates(x) ? ' • خارج از تاریخ' : ''})], function(){
       var m = media('عکس، GIF یا ویدیو (اختیاری)', x, 'media', 'any', 1400);
-      return [check('این پوستر نمایش داده شود', x, 'on', true), field('عنوان تبریک', x, 'title'), en('عنوان', x, 'title'),
+      return [check('این پوستر نمایش داده شود', x, 'on', true), field('عنوان تبریک', x, 'title', 'area'), en('عنوان', x, 'title', 'area'),
         field('متن', x, 'text', 'area'), en('متن', x, 'text', 'area'), m,
         color('رنگ زمینه (وقتی عکس ندارد)', x, 'bg', data.color || '#a63d2f'), color('رنگ نوشته', x, 'color', '#ffffff'),
         select('چینش متن', x, 'align', [['center','وسط'],['right','راست'],['left','چپ']]),
@@ -339,7 +339,7 @@ function eventsTab(){
       box(Object.keys(TEMPLATES).map(function(n){ return btn(n, function(){ addSlide(TEMPLATES[n]) }) }).concat([btn('+ پوستر خالی', function(){ addSlide() }, 'main')]), 'row')
     ].concat(slides)),
     box([sw('popup', true), help('یک بار برای هر مشتری، موقع باز کردن منو.'),
-      field('عنوان', p, 'title'), en('عنوان', p, 'title'), field('متن', p, 'text', 'area'), en('متن', p, 'text', 'area'),
+      field('عنوان', p, 'title', 'area'), en('عنوان', p, 'title', 'area'), field('متن', p, 'text', 'area'), en('متن', p, 'text', 'area'),
       media('عکس', p, 'image', 'image', 1200), select('چینش متن', p, 'align', [['center','وسط'],['right','راست'],['left','چپ']]), dates(p),
       box([btn('نمایش در پیش‌نمایش', function(){ sendPreview({popup:true}); if(!document.body.classList.contains('show') && innerWidth < 1060) $('preview').click() })], 'row')]),
     box([sw('effect', true), select('نوع افکت', e, 'emoji', [['❄️','❄️ برف'],['🌸','🌸 شکوفه'],['🎉','🎉 جشن'],['🍉','🍉 یلدا'],['🎈','🎈 بادکنک'],['❤️','❤️ قلب'],['⭐','⭐ ستاره'],['🍂','🍂 پاییز']]), dates(e)]),
@@ -353,8 +353,8 @@ function headerTab(){
   return [
     box([sw('logo', true), media('لوگو (PNG شفاف بهتر است)', data, 'logo', 'image', 400, true), check('لوگوی دایره‌ای', t, 'roundLogo')]),
     box([sw('banner', true), media('عکس پس‌زمینه‌ی هدر', data, 'banner', 'image', 1400), range('تیرگی روی عکس', t, 'shade', 0, 85, 40)]),
-    box([sw('name', true), field('نام رستوران', data, 'name'), en('نام', data, 'name'), sw('tagline'), field('شعار', data, 'tagline'), en('شعار', data, 'tagline')]),
-    box([sw('notice', true), field('متن اطلاعیه', data, 'notice'), en('اطلاعیه', data, 'notice'), sw('marquee')]),
+    box([sw('name', true), field('نام رستوران', data, 'name', 'area'), en('نام', data, 'name', 'area'), sw('tagline'), field('شعار', data, 'tagline', 'area'), en('شعار', data, 'tagline', 'area')]),
+    box([sw('notice', true), field('متن اطلاعیه', data, 'notice', 'area'), en('اطلاعیه', data, 'notice', 'area'), sw('marquee'), help('اطلاعیه‌ی متحرک همیشه در یک خط نشان داده می‌شود.')]),
     box([sw('openStatus', true), box([field('ساعت باز شدن', data.open, 'from', 'time'), field('ساعت بسته شدن', data.open, 'to', 'time')], 'two')]),
     box([color('رنگ هدر', t, 'headerBg', data.color || '#a63d2f'), color('رنگ نوشته‌ی هدر', t, 'headerText', '#ffffff'),
       select('ارتفاع هدر', t, 'headerSize', [['m','متوسط'],['s','کوتاه'],['l','بلند']]),
@@ -405,10 +405,10 @@ function lookTab(){
 }
 
 function aboutTab(){
-  function f(label, key, feature, type){ return box([feature ? sw(feature, true) : null, field(label, data, key, type), ['address','hours','footerText'].indexOf(key) >= 0 ? en(label, data, key) : null]) }
+  function f(label, key, feature, type){ return box([feature ? sw(feature, true) : null, field(label, data, key, type), ['address','hours','footerText'].indexOf(key) >= 0 ? en(label, data, key, 'area') : null]) }
   return [
-    box([field('واحد پول', data, 'currency'), en('واحد پول', data, 'currency')]),
-    f('شماره تلفن', 'phone', 'phone'), f('آدرس', 'address', 'address'), f('ساعت کاری (متن)', 'hours', 'hours'),
+    box([field('واحد پول', data, 'currency', 'area'), en('واحد پول', data, 'currency', 'area')]),
+    f('شماره تلفن', 'phone', 'phone'), f('آدرس', 'address', 'address', 'area'), f('ساعت کاری (متن)', 'hours', 'hours', 'area'),
     f('آیدی اینستاگرام', 'instagram', 'instagram'), f('آیدی تلگرام', 'telegram', 'telegram'), f('شماره‌ی واتساپ', 'whatsapp', 'whatsapp'),
     box([sw('wifi', true), field('نام شبکه', data.wifi, 'name'), field('رمز', data.wifi, 'pass'), help('این رمز در منوی عمومی دیده می‌شود.')]),
     f('لینک مسیریابی (از گوگل‌مپ، نشان یا بلد)', 'map', 'map'),

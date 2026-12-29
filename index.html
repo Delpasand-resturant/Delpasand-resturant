@@ -53,7 +53,7 @@ header .logo.round{border-radius:50%;background:#fff;object-fit:cover}
 .dots button.on{opacity:1;width:22px;background:var(--c)}
 
 nav{position:sticky;top:0;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid #8883;z-index:3;margin-top:12px}
-nav a{white-space:nowrap;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid #8884;border-radius:var(--r);padding:4px 16px;font-size:.88em}
+nav a{white-space:pre;text-align:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid #8884;border-radius:var(--r);padding:4px 16px;font-size:.88em}
 nav a.on{background:var(--c);color:#fff;border-color:var(--c)}
 .nav-tabs nav a{background:none;border:0;border-bottom:3px solid transparent;border-radius:0}
 .nav-tabs nav a.on{color:var(--c);border-color:var(--c)}
@@ -83,6 +83,8 @@ h2{color:var(--title,var(--c));font-size:1.25em;margin-bottom:12px;text-align:va
 h3{font-size:1em}
 .name{white-space:pre-line}
 .justify .dsc{text-align:justify}
+header h1,header p,h2,footer p,.line>span,.price,#notice span{white-space:pre-line}
+#splash h2{text-align:center}
 .desc{color:var(--mute);font-size:.82em;white-space:pre-line}
 .price{color:var(--price,var(--c));font-weight:700;margin-top:4px}
 del{color:var(--mute);font-weight:400;font-size:.82em;margin-inline-end:8px}
@@ -101,7 +103,7 @@ del{color:var(--mute);font-weight:400;font-size:.82em;margin-inline-end:8px}
 .l-classic .pic{display:none}
 .l-classic .row1{display:flex;align-items:baseline;gap:8px}
 .l-classic .row1 .dotsline{flex:1;border-bottom:2px dotted #8886}
-.l-classic .price{margin:0;white-space:nowrap}
+.l-classic .price{margin:0;white-space:pre}
 
 .anim section{animation:up .5s both}
 @keyframes up{from{opacity:0;transform:translateY(20px)}}
@@ -165,7 +167,7 @@ var TXT = {
   en: {sold:'Sold out', from:'From', search:'Search…', featured:'Chef’s picks', hours:'Hours', call:'Call', open:'Open now', closed:'Closed now', wifi:'Wi-Fi', pass:'Password', copy:'Copy password', copied:'Copied', map:'Directions', share:'Share menu', ing:'Ingredients', cal:'Calories', min:'min', add:'Add to my list', list:'My list', total:'Total', table:'Table', send:'Send via WhatsApp', show:'Show this list to your waiter. Nothing has been ordered yet.', clear:'Clear list', empty:'Your list is empty'}
 };
 function T(k){ return TXT[lang][k] }
-function tr(o, k){ return (lang === 'en' && o[k + 'En']) || o[k] || '' }
+function tr(o, k){ return String((lang === 'en' && o[k + 'En']) || o[k] || '').trim() }
 function num(n){ return Number(n).toLocaleString(lang === 'en' ? 'en-US' : 'fa-IR') }
 function money(n){ return num(n) + ' ' + (lang === 'en' ? (M.currencyEn || 'Toman') : (M.currency || '')) }
 function sizes(it){ return on('sizes') ? (it.sizes || []).filter(function(s){ return s.name && s.price }) : [] }
@@ -365,7 +367,7 @@ function footer(){
     var sb = el('button', T('share'), 'pill');
     sb.onclick = function(){
       var url = location.href.split('?')[0].split('#')[0];
-      if(navigator.share) navigator.share({title:M.name, url:url}).catch(function(){}); else copy(url, sb);
+      if(navigator.share) navigator.share({title:oneLine(M.name), url:url}).catch(function(){}); else copy(url, sb);
     };
     btns.appendChild(sb);
   }
@@ -432,9 +434,9 @@ function detail(it){
 
 /* لیست انتخاب */
 function addToCart(it, z){
-  var key = oneLine(it.name) + (z ? ' (' + z.name + ')' : ''), row = cart.filter(function(r){ return r.key === key })[0];
+  var key = oneLine(it.name) + (z ? ' (' + oneLine(z.name) + ')' : ''), row = cart.filter(function(r){ return r.key === key })[0];
   if(row) row.q++;
-  else cart.push({key:key, en:oneLine(it.nameEn || it.name) + (z ? ' (' + (z.nameEn || z.name) + ')' : ''), price:z ? z.price : it.price, q:1});
+  else cart.push({key:key, en:oneLine(it.nameEn || it.name) + (z ? ' (' + oneLine(z.nameEn || z.name) + ')' : ''), price:z ? z.price : it.price, q:1});
   cartButton();
 }
 function cartButton(){
@@ -461,7 +463,7 @@ function showCart(){
     s.appendChild(el('p', T('show'), 'desc'));
     if(on('orderWhatsapp') && M.whatsapp){
       var a = el('a', T('send'), 'wide'); a.target = '_blank';
-      a.href = 'https://wa.me/' + wa() + '?text=' + encodeURIComponent((table ? T('table') + ' ' + table + '\n' : '') + lines.join('\n') + (on('prices') ? '\n' + T('total') + ': ' + money(total) : ''));
+      a.href = 'https://wa.me/' + wa() + '?text=' + encodeURIComponent((table ? T('table') + ' ' + table + '\n' : '') + lines.join('\n') + (on('prices') ? '\n' + T('total') + ': ' + oneLine(money(total)) : ''));
       s.appendChild(a);
     }
     var c = el('button', T('clear'), 'pill'); c.onclick = function(){ cart = []; cartButton(); closeModal() }; s.appendChild(c);
