@@ -280,7 +280,7 @@ function itemEditor(c, it, ii){
     mover.value = data.categories.indexOf(c);
     mover.onchange = function(){ c.items.splice(ii,1); data.categories[mover.value].items.push(it); changed(); render() };
     return [
-      field('نام غذا', it, 'name'), en('نام غذا', it, 'name'),
+      field('نام غذا (با Enter به خط بعد بروید)', it, 'name', 'area'), en('نام غذا', it, 'name', 'area'),
       field('توضیح', it, 'desc', 'area'), en('توضیح', it, 'desc', 'area'),
       numberField('قیمت (فقط عدد)', it, 'price'),
       on('discount') ? numberField('قیمت قبل از تخفیف (خط می‌خورد)', it, 'oldPrice') : null,
@@ -397,7 +397,7 @@ function lookTab(){
       select('سبک نوار دسته‌ها', t, 'navStyle', [['pills','دکمه‌ای'],['tabs','زبانه‌ای'],['circles','دایره‌ی عکس‌دار']]),
       range('گردی گوشه‌ها', t, 'radius', 0, 28, 14), range('اندازه‌ی نوشته', t, 'fontSize', 13, 21, 16)]),
     box([el('b', {textContent:'چینش متن‌ها'}), select('اطلاعیه', t, 'alignNotice', ALIGN), select('عنوان دسته‌ها', t, 'alignTitle', ALIGN),
-      select('متن غذاها', t, 'alignItem', ALIGN), select('پایین صفحه', t, 'alignFooter', ALIGN), help('چینش هدر در تب «هدر» و چینش پوسترها داخل هر پوستر است.')]),
+      select('متن غذاها', t, 'alignItem', ALIGN), check('جاستیفای توضیحات غذا', t, 'justifyDesc'), select('پایین صفحه', t, 'alignFooter', ALIGN), help('چینش هدر در تب «هدر» و چینش پوسترها داخل هر پوستر است.')]),
     box([el('label', {textContent:'فونت دلخواه (پیش‌فرض: وزیرمتن)'}), box([
       fileButton(t.font ? 'تغییر فونت' : 'انتخاب فایل فونت', '.woff2,.woff,.ttf,.otf', false, function(f){ upload(f, 'font', 0, false, function(p){ t.font = p }) }),
       t.font ? btn('حذف فونت', function(){ t.font = ''; changed(); render() }, 'del') : null], 'row')])

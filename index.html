@@ -81,6 +81,8 @@ h2{color:var(--title,var(--c));font-size:1.25em;margin-bottom:12px;text-align:va
 .side-left .item{flex-direction:row-reverse}
 .info{flex:1;min-width:0}
 h3{font-size:1em}
+.name{white-space:pre-line}
+.justify .dsc{text-align:justify}
 .desc{color:var(--mute);font-size:.82em;white-space:pre-line}
 .price{color:var(--price,var(--c));font-weight:700;margin-top:4px}
 del{color:var(--mute);font-weight:400;font-size:.82em;margin-inline-end:8px}
@@ -167,7 +169,8 @@ function tr(o, k){ return (lang === 'en' && o[k + 'En']) || o[k] || '' }
 function num(n){ return Number(n).toLocaleString(lang === 'en' ? 'en-US' : 'fa-IR') }
 function money(n){ return num(n) + ' ' + (lang === 'en' ? (M.currencyEn || 'Toman') : (M.currency || '')) }
 function sizes(it){ return on('sizes') ? (it.sizes || []).filter(function(s){ return s.name && s.price }) : [] }
-function norm(s){ return toLatin(s).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,' ').trim().toLowerCase() }
+function norm(s){ return toLatin(s).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,' ').replace(/\s+/g,' ').trim().toLowerCase() }
+function oneLine(s){ return String(s || '').replace(/\s+/g,' ').trim() }
 
 /* ظاهر */
 function theme(){
@@ -187,6 +190,7 @@ function theme(){
   if(t.bgType === 'image' && t.bgImage){ bg.style.backgroundImage = 'url("' + src(t.bgImage) + '")'; veil.style.opacity = (dark ? 85 : (t.bgShade != null ? t.bgShade : 70)) / 100 }
   var cls = ['l-' + (t.layout || 'list'), 'card-' + (t.cardStyle || 'shadow'), 'shape-' + (t.imageShape || 'soft'), 't-' + (t.titleStyle || 'plain'), 'nav-' + (t.navStyle || 'pills')];
   if(t.imageSide === 'left') cls.push('side-left');
+  if(t.justifyDesc) cls.push('justify');
   if(on('anim') && !preview && !theme.done) cls.push('anim');
   theme.done = true;
   document.body.className = cls.join(' ');
@@ -287,9 +291,9 @@ function card(it){
     if(marks) pic.appendChild(el('em', marks));
     d.appendChild(pic);
   }
-  var info = el('div', null, 'info'), h3 = el('h3', tr(it,'name'));
+  var info = el('div', null, 'info'), h3 = el('h3', tr(it,'name').trim(), 'name');
   if(on('badges') && it.tag) h3.appendChild(el('span', tr(it,'tag'), 'tag'));
-  var desc = on('desc') && it.desc ? el('p', tr(it,'desc'), 'desc') : null;
+  var desc = on('desc') && it.desc ? el('p', tr(it,'desc'), 'desc dsc') : null;
   if(t.layout === 'classic'){
     var row = el('div', null, 'row1'); row.appendChild(h3); row.appendChild(el('span', null, 'dotsline')); row.appendChild(priceNode(it));
     info.appendChild(row); if(desc) info.appendChild(desc);
@@ -402,8 +406,8 @@ function detail(it){
       c.onscroll = function(){ var k = Math.round(Math.abs(c.scrollLeft) / (c.clientWidth + 8)); Array.prototype.forEach.call(d.children, function(b, j){ b.className = j === k ? 'on' : '' }) };
       s.appendChild(d);
     }
-    var h = el('h3', tr(it,'name')); if(on('badges') && it.tag) h.appendChild(el('span', tr(it,'tag'), 'tag')); s.appendChild(h);
-    if(on('desc') && it.desc) s.appendChild(el('p', tr(it,'desc'), 'desc'));
+    var h = el('h3', tr(it,'name').trim(), 'name'); if(on('badges') && it.tag) h.appendChild(el('span', tr(it,'tag'), 'tag')); s.appendChild(h);
+    if(on('desc') && it.desc) s.appendChild(el('p', tr(it,'desc'), 'desc dsc'));
     if(on('extra')){
       if(it.ingredients) s.appendChild(el('p', T('ing') + ': ' + tr(it,'ingredients'), 'desc'));
       var meta = [];
@@ -428,9 +432,9 @@ function detail(it){
 
 /* لیست انتخاب */
 function addToCart(it, z){
-  var key = it.name + (z ? ' (' + z.name + ')' : ''), row = cart.filter(function(r){ return r.key === key })[0];
+  var key = oneLine(it.name) + (z ? ' (' + z.name + ')' : ''), row = cart.filter(function(r){ return r.key === key })[0];
   if(row) row.q++;
-  else cart.push({key:key, en:(it.nameEn || it.name) + (z ? ' (' + (z.nameEn || z.name) + ')' : ''), price:z ? z.price : it.price, q:1});
+  else cart.push({key:key, en:oneLine(it.nameEn || it.name) + (z ? ' (' + (z.nameEn || z.name) + ')' : ''), price:z ? z.price : it.price, q:1});
   cartButton();
 }
 function cartButton(){
