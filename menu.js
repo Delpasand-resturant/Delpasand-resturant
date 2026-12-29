@@ -1,20 +1,20 @@
 window.MENU = {
  "name": "منوی رستوران دلپسند",
- "tagline": "به رستوران دلپسند خوش آمدید. سفارش خود را انتخاب کرده و در صندوق رستوران ثبت بفرمایید",
+ "tagline": "به رستوران دلپسند خوش آمدید. سفارش خود را انتخاب کرده و به گارسون اعلام بفرمایید",
  "phone": "04133133666",
  "address": "تبریز، خیابان ولیعصر، جنب لبنیات پیمان",
  "instagram": "تلبتبنبنبنب",
  "currency": "تومان",
- "color": "#c18c1a",
+ "color": "#df910c",
  "categories": [
   {
    "name": "کباب",
    "items": [
     {
      "name": "چلو کباب کوبیده",
-     "desc": "دو سیخ کوبیده، برنج ایرانی، گوجه کبابی، نوشابه، پیاز",
-     "price": 860000,
-     "image": "media/my47va7pkpap9.jpg",
+     "desc": "دو سیخ کوبیده، برنج ایرانی، گوجه کبابی، پیاز\n\n",
+     "price": 500000,
+     "image": "media/my9adgga8l5b3.jpg",
      "available": true,
      "oldPrice": 0,
      "tag": "آیتم پرفروش",
@@ -23,34 +23,52 @@ window.MENU = {
      "sizes": []
     },
     {
-     "name": "چلو جوجه کباب",
-     "desc": "سینه مرغ زعفرانی با برنج ایرانی، نوشابه",
-     "price": 890000,
-     "image": "media/my47va9vydofd.jpg",
+     "name": "فیله جوجه",
+     "desc": "سینه مرغ زعفرانی، گوجه کبابی، لیمو، فلفل و سبزی خوردنی",
+     "price": 900000,
+     "image": "media/my9963vynd6n8.jpg",
      "available": true,
      "oldPrice": 0,
-     "tag": "پرفروش"
+     "tag": "آیتم پرفروش",
+     "images": [],
+     "sizes": []
     }
-   ]
+   ],
+   "icon": "",
+   "image": ""
   },
   {
-   "name": "خورشت",
+   "name": "سنتی",
    "items": [
     {
-     "name": "قورمه سبزی",
-     "desc": "همراه برنج ایرانی",
-     "price": 240000,
-     "image": "",
-     "available": true
+     "name": "آبگوشت ماهیچه\n( 2 نفره )",
+     "desc": "",
+     "price": 2100000,
+     "image": "media/my99y40vl8dln.jpg",
+     "available": true,
+     "images": [],
+     "sizes": []
     },
     {
-     "name": "قیمه",
-     "desc": "همراه برنج و سیب‌زمینی سرخ‌شده",
-     "price": 230000,
-     "image": "",
-     "available": true
+     "name": "آبگوشت تنوری",
+     "desc": "",
+     "price": 950000,
+     "image": "media/my9a264he6rjc.jpg",
+     "available": true,
+     "images": [],
+     "sizes": []
+    },
+    {
+     "name": "تاوا کبابی",
+     "desc": "",
+     "price": 900000,
+     "image": "media/my9a30s7tqhne.jpg",
+     "available": true,
+     "images": [],
+     "sizes": []
     }
-   ]
+   ],
+   "hidden": false
   },
   {
    "name": "نوشیدنی",
@@ -85,7 +103,7 @@ window.MENU = {
   "card": "#202020",
   "ink": "#f3efe6",
   "mute": "#a8a196",
-  "shade": 68,
+  "shade": 75,
   "fontSize": 16,
   "headerSize": "m",
   "align": "center",
@@ -93,7 +111,9 @@ window.MENU = {
   "cardStyle": "border",
   "alignItem": "center",
   "bg2": "#ffdbe8",
-  "bgType": "color"
+  "bgType": "color",
+  "titleColor": "#df910c",
+  "priceColor": "#df910c"
  },
  "logo": "media/my47vaam2rd7p.png",
  "banner": "media/my47vabc6dvnt.jpg",
@@ -111,7 +131,7 @@ window.MENU = {
   "slider": false,
   "lang2": false,
   "anim": true,
-  "share": false,
+  "share": true,
   "map": true,
   "notice": false,
   "orderWhatsapp": false,
