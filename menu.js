@@ -100,7 +100,6 @@ window.MENU = {
   "radius": 20,
   "search": true,
   "bg": "#141414",
-  "card": "#202020",
   "ink": "#f3efe6",
   "mute": "#a8a196",
   "shade": 75,
@@ -113,7 +112,8 @@ window.MENU = {
   "bg2": "#ffdbe8",
   "bgType": "color",
   "titleColor": "#df910c",
-  "priceColor": "#df910c"
+  "priceColor": "#df910c",
+  "card": "#231f1f"
  },
  "logo": "media/my47vaam2rd7p.png",
  "banner": "media/my47vabc6dvnt.jpg",
