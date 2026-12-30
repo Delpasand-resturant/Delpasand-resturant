@@ -139,7 +139,7 @@ window.MENU = {
      "sizes": []
     },
     {
-     "name": "چلو برگ نیمه مخصوص",
+     "name": "چلو برگ\nنیمه مخصوص",
      "desc": "200 گرم گوشت",
      "price": 2100000,
      "image": "media/my9ytspsvvg8x.jpg",
@@ -182,6 +182,24 @@ window.MENU = {
      "available": true,
      "images": [],
      "sizes": []
+    },
+    {
+     "name": "چلوکره",
+     "desc": "­­­­­­­­­­­­­­­­",
+     "price": 350000,
+     "image": "media/mya2ipkzhhmwp.jpg",
+     "available": true,
+     "images": [],
+     "sizes": []
+    },
+    {
+     "name": "سوپ جو\nخامه‌ای / زعفرانی",
+     "desc": "",
+     "price": 200000,
+     "image": "media/mya2mnlxyqf7n.jpg",
+     "available": true,
+     "images": [],
+     "sizes": []
     }
    ]
   },
@@ -198,11 +216,100 @@ window.MENU = {
      "sizes": []
     },
     {
-     "name": "نوشابه",
+     "name": "زیتون پرورده",
      "desc": "",
-     "price": 30000,
+     "price": 0,
      "image": "",
-     "available": true
+     "available": true,
+     "images": [],
+     "sizes": []
+    },
+    {
+     "name": "ترشی مخلوط / سیر / لیته / بادمجان",
+     "desc": "",
+     "price": 0,
+     "image": "",
+     "available": true,
+     "images": [],
+     "sizes": []
+    },
+    {
+     "name": "ماست محلی / ماست موسیر",
+     "desc": "",
+     "price": 0,
+     "image": "",
+     "available": true,
+     "images": [],
+     "sizes": []
+    },
+    {
+     "name": "سبزی خوردنی",
+     "desc": "",
+     "price": 0,
+     "image": "",
+     "available": true,
+     "images": [],
+     "sizes": []
+    },
+    {
+     "name": "سالاد",
+     "desc": "",
+     "price": 0,
+     "image": "",
+     "available": true,
+     "images": [],
+     "sizes": []
+    }
+   ],
+   "layout": "list"
+  },
+  {
+   "name": "نوشیدنی",
+   "items": [
+    {
+     "name": "دوغ محلی / فلزی",
+     "desc": "",
+     "price": 0,
+     "image": "",
+     "available": true,
+     "images": [],
+     "sizes": []
+    },
+    {
+     "name": "نوشابه فلزی",
+     "desc": "",
+     "price": 0,
+     "image": "",
+     "available": true,
+     "images": [],
+     "sizes": []
+    },
+    {
+     "name": "ماءالشعیر ایرانی",
+     "desc": "",
+     "price": 0,
+     "image": "",
+     "available": true,
+     "images": [],
+     "sizes": []
+    },
+    {
+     "name": "آب معدنی بزرگ / کوچک",
+     "desc": "",
+     "price": 0,
+     "image": "",
+     "available": true,
+     "images": [],
+     "sizes": []
+    },
+    {
+     "name": "چای",
+     "desc": "",
+     "price": 0,
+     "image": "",
+     "available": true,
+     "images": [],
+     "sizes": []
     }
    ],
    "layout": "list"
@@ -231,17 +338,18 @@ window.MENU = {
   "justifyDesc": false,
   "imageSize": 75,
   "navStyle": "pills",
-  "priceSide": "flow"
+  "priceSide": "flow",
+  "alignNotice": "center"
  },
  "logo": "media/my47vaam2rd7p.png",
  "banner": "media/my47vabc6dvnt.jpg",
- "notice": "تمای غذاها 10% تخفیف خواهند داشت",
+ "notice": "رستوران روزهای شنبه تعطیل می‌باشد!",
  "footerText": "",
  "whatsapp": "",
  "telegram": "",
  "hours": "از 9 صبح الی 11 شب",
  "on": {
-  "marquee": false,
+  "marquee": true,
   "openStatus": false,
   "popup": false,
   "effect": false,
@@ -251,7 +359,7 @@ window.MENU = {
   "anim": true,
   "share": true,
   "map": true,
-  "notice": false,
+  "notice": true,
   "orderWhatsapp": false,
   "order": true,
   "darkBtn": false,
@@ -270,7 +378,16 @@ window.MENU = {
  "open": {},
  "map": "https://nshn.ir/d5_bAzNuICOlRk",
  "sp": {},
- "nb": {},
+ "nb": {
+  "pos": "below",
+  "bg": "#000000",
+  "image": "",
+  "shade": 2,
+  "speed": 12,
+  "hideAfter": 0,
+  "pad": 3,
+  "close": false
+ },
  "texts": {},
  "fontScale": {
   "tagline": 95,
