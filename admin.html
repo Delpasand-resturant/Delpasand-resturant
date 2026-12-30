@@ -73,15 +73,17 @@ var data = window.MENU, baseSha = null, busy = false, blobs = {}, urls = {};
 function status(t){ $('status').textContent = t }
 function normalize(){
   data.theme = data.theme || {}; data.on = data.on || {}; data.slides = data.slides || []; data.slider = data.slider || {};
-  data.popup = data.popup || {}; data.effect = data.effect || {}; data.wifi = data.wifi || {}; data.open = data.open || {};
+  data.popup = data.popup || {}; data.sp = data.sp || {}; data.nb = data.nb || {}; data.texts = data.texts || {}; data.fontScale = data.fontScale || {}; data.effect = data.effect || {}; data.wifi = data.wifi || {}; data.open = data.open || {};
   data.categories.forEach(function(c){ c.items = c.items || [] });
 }
-var pvTimer;
+var pvTimer, pvExtra = {};
 function sendPreview(extra){
+  Object.assign(pvExtra, extra);  // درخواست «نمایش» با به‌روزرسانی بعدی گم نشود
   clearTimeout(pvTimer);
   pvTimer = setTimeout(function(){
     var f = $('frame');
-    if(f.contentWindow && location.origin !== 'null') f.contentWindow.postMessage(Object.assign({data:data, media:urls}, extra), location.origin);
+    if(f.contentWindow && location.origin !== 'null') f.contentWindow.postMessage(Object.assign({data:data, media:urls}, pvExtra), location.origin);
+    pvExtra = {};
   }, 250);
 }
 addEventListener('message', function(e){ if(e.source === $('frame').contentWindow && e.data === 'preview-ready') sendPreview() });
@@ -180,6 +182,17 @@ function numberField(label, obj, key){
   i.oninput = function(){ obj[key] = Number(digits(i.value)) || 0; changed() };
   return el('div', {}, [el('label', {textContent:label}), i]);
 }
+// قیمت: اگر فقط عدد باشد عدد ذخیره می‌شود (با واحد پول)، وگرنه همان متن
+function parsePrice(v){
+  var t = toLatin(v).trim(); if(!t) return 0;
+  var n = t.replace(/[,٬،]/g,'');
+  return /^\d+$/.test(n) ? Number(n) : v;
+}
+function priceField(label, obj, key){
+  var i = el('textarea', {rows:1, value:obj[key]||''});
+  i.oninput = function(){ obj[key] = parsePrice(i.value); changed() };
+  return el('div', {}, [el('label', {textContent:label}), i]);
+}
 function dates(obj){
   function one(label, key){
     var i = el('input', {value:obj[key]||'', dir:'ltr', placeholder:jalaliToday()}), w = el('p', {className:'help del'});
@@ -255,6 +268,8 @@ function actions(arr, i, name){
 }
 function en(label, obj, key, type){ return isOn(data,'lang2') ? field(label + ' (انگلیسی)', obj, key + 'En', type, {dir:'ltr'}) : null }
 
+var LAYOUTS = [['list','لیستی'],['grid','دو ستونه'],['big','عکس بزرگ'],['classic','منوی کلاسیک بدون عکس']];
+
 /* تب غذاها */
 function itemEditor(c, it, ii){
   var on = function(k){ return isOn(data,k) };
@@ -266,7 +281,7 @@ function itemEditor(c, it, ii){
     if(on('sizes')){
       sizeBox = el('div', {}, [el('label', {textContent:'سایزها (اختیاری؛ اگر پر شود جای قیمت اصلی را می‌گیرد)'})].concat(it.sizes.map(function(z, zi){
         var n = el('textarea', {value:z.name||'', placeholder:'مثلاً بزرگ', rows:1}); n.oninput = function(){ z.name = n.value; changed() };
-        var p = el('input', {value:z.price||'', placeholder:'قیمت', inputMode:'numeric', dir:'ltr'}); p.oninput = function(){ z.price = Number(digits(p.value))||0; changed() };
+        var p = el('textarea', {value:z.price||'', placeholder:'قیمت', rows:1}); p.oninput = function(){ z.price = parsePrice(p.value); changed() };
         return el('div', {}, [box([n, p, btn('✕', function(){ it.sizes.splice(zi,1); changed(); render() }, 'del')], 'row nowrap'), en('نام سایز', z, 'name', 'area')]);
       })).concat([box([btn('+ سایز', function(){ it.sizes.push({name:'',price:0}); changed(); render() })], 'row')]));
     }
@@ -282,8 +297,8 @@ function itemEditor(c, it, ii){
     return [
       field('نام غذا (با Enter به خط بعد بروید)', it, 'name', 'area'), en('نام غذا', it, 'name', 'area'),
       field('توضیح', it, 'desc', 'area'), en('توضیح', it, 'desc', 'area'),
-      numberField('قیمت (فقط عدد)', it, 'price'),
-      on('discount') ? numberField('قیمت قبل از تخفیف (خط می‌خورد)', it, 'oldPrice') : null,
+      priceField('قیمت (عدد یا متن)', it, 'price'),
+      on('discount') ? priceField('قیمت قبل از تخفیف (خط می‌خورد)', it, 'oldPrice') : null,
       sizeBox,
       check('موجود است', it, 'available'), check('پیشنهاد ویژه', it, 'featured'), check('مخفی شود', it, 'hidden'),
       on('badges') ? field('برچسب (مثلاً: جدید، پرفروش، تند)', it, 'tag', 'area') : null, on('badges') ? en('برچسب', it, 'tag', 'area') : null,
@@ -301,6 +316,7 @@ function foodTab(){
     return details(c, 'cat', ['دسته: ' + c.name + ' ', el('span', {textContent:'(' + c.items.length.toLocaleString('fa-IR') + ')' + (c.hidden?' • مخفی':'')})], function(){
       return [field('نام دسته', c, 'name', 'area'), en('نام دسته', c, 'name', 'area'), field('ایموجی (اختیاری)', c, 'icon'),
         isOn(data,'catImages') ? media('عکس سردر دسته', c, 'image', 'image', 1200) : null,
+        select('چیدمان غذاهای این دسته', c, 'layout', [['','مثل تنظیم کلی (تب ظاهر)']].concat(LAYOUTS)),
         check('این دسته مخفی باشد', c, 'hidden'), actions(data.categories, ci, c.name)]
         .concat(c.items.map(function(it, ii){ return itemEditor(c, it, ii) }))
         .concat([box([btn('+ غذای جدید', function(){ var it = {name:'',desc:'',price:0,image:'',available:true}; c.items.push(it); opened.add(it); changed(); render() }, 'main')], 'row')]);
@@ -343,7 +359,65 @@ function eventsTab(){
       media('عکس', p, 'image', 'image', 1200), select('چینش متن', p, 'align', [['center','وسط'],['right','راست'],['left','چپ']]), dates(p),
       box([btn('نمایش در پیش‌نمایش', function(){ sendPreview({popup:true}); if(!document.body.classList.contains('show') && innerWidth < 1060) $('preview').click() })], 'row')]),
     box([sw('effect', true), select('نوع افکت', e, 'emoji', [['❄️','❄️ برف'],['🌸','🌸 شکوفه'],['🎉','🎉 جشن'],['🍉','🍉 یلدا'],['🎈','🎈 بادکنک'],['❤️','❤️ قلب'],['⭐','⭐ ستاره'],['🍂','🍂 پاییز']]), dates(e)]),
-    box([sw('splash', true), help('لوگو و نام رستوران برای یک لحظه، پیش از منو.')])
+    splashBox()
+  ];
+}
+
+function splashBox(){
+  var o = data.sp;
+  return box([sw('splash', true), help('صفحه‌ای که پیش از منو نشان داده می‌شود.'),
+    range('مدت نمایش به ثانیه (۰ یعنی تا وقتی لمس شود)', o, 'seconds', 0, 15, 2),
+    check('با لمس صفحه بسته شود', o, 'tap', true), check('هر بار باز شدن منو نشان داده شود', o, 'every'),
+    select('حرکت هنگام بسته شدن', o, 'anim', [['fade','محو شدن'],['zoom','زوم'],['up','رفتن به بالا'],['none','بدون حرکت']]),
+    check('لوگو نشان داده شود', o, 'showLogo', true), media('لوگوی مخصوص این صفحه (خالی: لوگوی اصلی)', o, 'logo', 'image', 500, true),
+    check('لوگوی دایره‌ای', o, 'roundLogo'), range('اندازه‌ی لوگو', o, 'logoSize', 40, 300, 130),
+    check('عنوان نشان داده شود', o, 'showTitle', true), field('عنوان (خالی: نام رستوران)', o, 'title', 'area'), en('عنوان', o, 'title', 'area'),
+    range('اندازه‌ی عنوان (درصد)', o, 'titleSize', 50, 300, 100),
+    check('متن نشان داده شود', o, 'showText', true), field('متن', o, 'text', 'area'), en('متن', o, 'text', 'area'),
+    range('اندازه‌ی متن (درصد)', o, 'textSize', 50, 300, 100),
+    field('متن دکمه‌ی ورود (خالی: بدون دکمه)', o, 'button', 'area'), en('دکمه', o, 'button', 'area'),
+    color('رنگ زمینه', o, 'bg', data.color || '#a63d2f'), color('رنگ نوشته', o, 'color', '#ffffff'),
+    media('عکس پس‌زمینه', o, 'bgImage', 'image', 1400), range('تیرگی روی پس‌زمینه', o, 'shade', 0, 85, 40),
+    media('عکس وسط صفحه (عکس یا GIF)', o, 'image', 'image', 1000),
+    select('چینش', o, 'align', [['center','وسط'],['right','راست'],['left','چپ']]),
+    select('جای محتوا', o, 'valign', [['center','وسط'],['top','بالا'],['bottom','پایین']]),
+    dates(o),
+    box([btn('نمایش در پیش‌نمایش', function(){ sendPreview({splash:true}); if(!document.body.classList.contains('show') && innerWidth < 1060) $('preview').click() })], 'row')]);
+}
+
+/* نوار اطلاعیه */
+function noticeBox(){
+  var o = data.nb, t = data.theme;
+  return box([sw('notice', true), field('متن اطلاعیه', data, 'notice', 'area'), en('اطلاعیه', data, 'notice', 'area'),
+    select('جای نوار', o, 'pos', [['top','بالای صفحه'],['below','زیر هدر'],['bottom','چسبیده به پایین صفحه']]),
+    color('رنگ زمینه', o, 'bg', data.color || '#a63d2f'), color('رنگ نوشته', o, 'color', '#ffffff'),
+    range('اندازه‌ی نوشته (درصد)', data.fontScale, 'notice', 50, 250, 100), check('نوشته‌ی پررنگ', o, 'bold'),
+    select('چینش متن', t, 'alignNotice', ALIGN), range('ضخامت نوار', o, 'pad', 0, 40, 6),
+    media('لوگو یا آیکون کنار متن', o, 'icon', 'image', 200, true), range('اندازه‌ی لوگو', o, 'iconSize', 16, 90, 28),
+    media('عکس پس‌زمینه‌ی نوار', o, 'image', 'image', 1200), range('تیرگی روی عکس', o, 'shade', 0, 85, 35),
+    sw('marquee'), range('زمان یک دور حرکت به ثانیه (کمتر = تندتر)', o, 'speed', 4, 60, 14),
+    select('جهت حرکت', o, 'dir', [['rl','از راست به چپ'],['lr','از چپ به راست']]), help('اطلاعیه‌ی متحرک همیشه در یک خط نشان داده می‌شود.'),
+    range('خودکار پنهان شود بعد از چند ثانیه (۰ = همیشه بماند)', o, 'hideAfter', 0, 60, 0),
+    check('دکمه‌ی بستن (✕) داشته باشد', o, 'close'),
+    field('لینک (اختیاری؛ با لمس متن باز می‌شود)', o, 'link'), dates(o)]);
+}
+
+/* تب متن‌ها */
+var SIZES = [['name','نام رستوران'],['tagline','شعار'],['status','نشان باز/بسته'],['notice','نوار اطلاعیه'],['slideTitle','عنوان پوسترها'],['slideText','متن پوسترها'],['popTitle','عنوان پنجره‌ی اعلان'],['popText','متن پنجره‌ی اعلان'],['search','کادر جستجو'],['nav','نوار دسته‌ها'],['cat','عنوان دسته‌ها'],['item','نام غذا'],['desc','توضیحات غذا'],['price','قیمت'],['tag','برچسب'],['footer','پایین صفحه'],['cartBtn','دکمه‌ی «لیست من»'],['cart','پنجره‌ی «لیست من»']];
+function textsTab(){
+  var t = data.texts;
+  function txt(label, key){ return el('div', {}, [field(label, t, key, 'area'), en(label, t, key, 'area')]) }
+  return [
+    box([el('b', {textContent:'متن‌های «لیست من»'}), help('هر کادر خالی بماند، متن پیش‌فرض نشان داده می‌شود.'), sw('order'), sw('orderWhatsapp'),
+      txt('عنوان و دکمه (پیش‌فرض: لیست من)', 'list'),
+      txt('دکمه‌ی افزودن (پیش‌فرض: افزودن به لیست)', 'add'),
+      check('متن راهنما نمایش داده نشود', t, 'noHint'),
+      txt('متن راهنما (پیش‌فرض: این لیست را به گارسون نشان دهید…)', 'show'),
+      txt('وقتی لیست خالی است', 'empty'), txt('کلمه‌ی «جمع»', 'total'), txt('کلمه‌ی «میز»', 'table'),
+      txt('توضیح قیمت‌های غیرعددی', 'extra'), txt('دکمه‌ی واتساپ', 'send'), txt('دکمه‌ی پاک کردن', 'clear')]),
+    box([el('b', {textContent:'اندازه‌ی متن هر بخش (درصد؛ ۱۰۰ = عادی)'})].concat(SIZES.map(function(x){ return range(x[1], data.fontScale, x[0], 50, 250, 100) }))
+      .concat([help('اندازه‌ی متن‌های صفحه‌ی خوش‌آمد در تنظیمات خودش است (تب «پوستر و مناسبت»).'),
+        box([btn('برگرداندن همه‌ی اندازه‌ها به ۱۰۰', function(){ data.fontScale = {}; changed(); render() }, 'del')], 'row')]))
   ];
 }
 
@@ -354,7 +428,7 @@ function headerTab(){
     box([sw('logo', true), media('لوگو (PNG شفاف بهتر است)', data, 'logo', 'image', 400, true), check('لوگوی دایره‌ای', t, 'roundLogo')]),
     box([sw('banner', true), media('عکس پس‌زمینه‌ی هدر', data, 'banner', 'image', 1400), range('تیرگی روی عکس', t, 'shade', 0, 85, 40)]),
     box([sw('name', true), field('نام رستوران', data, 'name', 'area'), en('نام', data, 'name', 'area'), sw('tagline'), field('شعار', data, 'tagline', 'area'), en('شعار', data, 'tagline', 'area')]),
-    box([sw('notice', true), field('متن اطلاعیه', data, 'notice', 'area'), en('اطلاعیه', data, 'notice', 'area'), sw('marquee'), help('اطلاعیه‌ی متحرک همیشه در یک خط نشان داده می‌شود.')]),
+    noticeBox(),
     box([sw('openStatus', true), box([field('ساعت باز شدن', data.open, 'from', 'time'), field('ساعت بسته شدن', data.open, 'to', 'time')], 'two')]),
     box([color('رنگ هدر', t, 'headerBg', data.color || '#a63d2f'), color('رنگ نوشته‌ی هدر', t, 'headerText', '#ffffff'),
       select('ارتفاع هدر', t, 'headerSize', [['m','متوسط'],['s','کوتاه'],['l','بلند']]),
@@ -389,7 +463,10 @@ function lookTab(){
       t.bgType === 'image' ? range('کم‌رنگ کردن عکس (برای خوانا ماندن متن)', t, 'bgShade', 0, 95, 70) : null,
       range('غلظت کارت‌ها (کمتر = شیشه‌ای‌تر)', t, 'cardOpacity', 20, 100, 100),
       select('سبک کارت', t, 'cardStyle', [['shadow','سایه‌دار'],['border','خط دور'],['flat','ساده']])]),
-    box([select('چیدمان غذاها', t, 'layout', [['list','لیستی'],['grid','دو ستونه'],['big','عکس بزرگ'],['classic','منوی کلاسیک بدون عکس']]),
+    box([select('چیدمان غذاها (کلی)', t, 'layout', LAYOUTS),
+      select('چیدمان بخش «پیشنهاد ویژه»', t, 'featuredLayout', [['','مثل تنظیم کلی']].concat(LAYOUTS)),
+      select('جای قیمت در کادر', t, 'priceSide', [['end','ثابت پایین، سمت چپ'],['start','ثابت پایین، سمت راست'],['center','ثابت پایین، وسط'],['flow','زیر توضیحات (مثل قبل)']]),
+      help('چیدمان جدای هر دسته در تب «غذاها»، داخل همان دسته است.'),
       select('شکل عکس', t, 'imageShape', [['soft','گوشه‌گرد'],['square','مربع'],['round','دایره']]),
       select('جای عکس (در حالت لیستی)', t, 'imageSide', [['right','راست'],['left','چپ']]),
       range('اندازه‌ی عکس (در حالت لیستی)', t, 'imageSize', 60, 140, 88),
@@ -439,7 +516,7 @@ function toolsTab(){
         var v = toLatin(pct.value).trim(), p = Number(v);
         if(!v || !isFinite(p) || p <= -100){ alert('یک درصد درست وارد کنید.'); return }
         if(!confirm('همه‌ی قیمت‌ها ' + v + ' درصد تغییر کنند؟ (گرد به هزار)')) return;
-        function up(o, k){ if(o[k]) o[k] = Math.round(o[k]*(1+p/100)/1000)*1000 }
+        function up(o, k){ if(typeof o[k] === 'number' && o[k]) o[k] = Math.round(o[k]*(1+p/100)/1000)*1000 }
         data.categories.forEach(function(c){ c.items.forEach(function(it){ up(it,'price'); up(it,'oldPrice'); (it.sizes||[]).forEach(function(z){ up(z,'price') }) }) });
         pct.value = ''; changed(); render();
       })], 'row')]),
@@ -473,7 +550,7 @@ function netTab(){
       btn('پاک کردن توکن', function(){ delete conn.token; save(CONN,null); baseSha = null; render(); status('توکن پاک شد.') }, 'del')], 'row')])];
 }
 
-var TABS = [['food','غذاها',foodTab],['events','پوستر و مناسبت',eventsTab],['head','هدر',headerTab],['look','ظاهر',lookTab],['about','اطلاعات',aboutTab],['features','امکانات',featuresTab],['tools','ابزارها',toolsTab],['net','اتصال',netTab]];
+var TABS = [['food','غذاها',foodTab],['events','پوستر و مناسبت',eventsTab],['head','هدر',headerTab],['look','ظاهر',lookTab],['texts','متن‌ها',textsTab],['about','اطلاعات',aboutTab],['features','امکانات',featuresTab],['tools','ابزارها',toolsTab],['net','اتصال',netTab]];
 var current = 'food';
 function render(){
   var y = scrollY, page = $('pages');
