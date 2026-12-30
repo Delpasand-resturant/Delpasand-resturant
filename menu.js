@@ -125,6 +125,65 @@ window.MENU = {
    "hidden": false
   },
   {
+   "name": "چلوکباب",
+   "items": [
+    {
+     "name": "چلو برگ مخصوص",
+     "desc": "250 گرم گوشت",
+     "price": 2300000,
+     "image": "media/my9yt4p1jgu98.jpg",
+     "available": true,
+     "images": [],
+     "sizes": []
+    },
+    {
+     "name": "چلو برگ نیمه مخصوص",
+     "desc": "200 گرم گوشت",
+     "price": 2100000,
+     "image": "media/my9ytspsvvg8x.jpg",
+     "available": true,
+     "images": [],
+     "sizes": []
+    },
+    {
+     "name": "چلو جوجه مخصوص",
+     "desc": "250 گرم گوشت",
+     "price": 1050000,
+     "image": "media/my9yvafu6jkbf.jpg",
+     "available": true,
+     "images": [],
+     "sizes": []
+    },
+    {
+     "name": "چلو کوبیده",
+     "desc": "2 سیخ کوبیده\n(250 گرم گوشت)",
+     "price": 1350000,
+     "image": "media/my9ywp8inw4y5.jpg",
+     "available": true,
+     "images": [],
+     "sizes": []
+    },
+    {
+     "name": "چلو کوبیده",
+     "desc": "تک سیخ\n(125 گرم کوشت)",
+     "price": 900000,
+     "image": "media/my9z09sc342io.jpg",
+     "available": true,
+     "images": [],
+     "sizes": []
+    },
+    {
+     "name": "چلو ماهی قزل‌آلا",
+     "desc": "",
+     "price": 1350000,
+     "image": "media/my9z1l0q0u4x3.jpg",
+     "available": true,
+     "images": [],
+     "sizes": []
+    }
+   ]
+  },
+  {
    "name": "نوشیدنی",
    "items": [
     {
@@ -142,10 +201,6 @@ window.MENU = {
      "available": true
     }
    ]
-  },
-  {
-   "name": "دسته‌ی جدید",
-   "items": []
   }
  ],
  "theme": {
