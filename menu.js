@@ -385,7 +385,7 @@ window.MENU = {
   "showText": false,
   "seconds": 2,
   "bgImage": "media/mya47umafxmrp.jpg",
-  "shade": 56
+  "shade": 76
  },
  "nb": {
   "pos": "top",
