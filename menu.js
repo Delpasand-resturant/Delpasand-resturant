@@ -123,7 +123,8 @@ window.MENU = {
     }
    ],
    "hidden": false,
-   "image": ""
+   "image": "",
+   "layout": ""
   },
   {
    "name": "چلوکباب",
@@ -230,7 +231,7 @@ window.MENU = {
   "justifyDesc": false,
   "imageSize": 75,
   "navStyle": "pills",
-  "priceSide": "center"
+  "priceSide": "flow"
  },
  "logo": "media/my47vaam2rd7p.png",
  "banner": "media/my47vabc6dvnt.jpg",
