@@ -1,8 +1,8 @@
 window.MENU = {
  "name": "منوی رستوران دلپسند",
  "tagline": "به رستوران دلپسند خوش آمدید\nسفارش خود را انتخاب کرده و به گارسون اعلام بفرمایید",
- "phone": "04133133666",
- "address": "تبریز، خیابان ولیعصر، جنب لبنیات پیمان",
+ "phone": "04133133666 - 04133323666",
+ "address": "تبریز، ولیعصر، خیابان معلم، فلکه بارنج، روبروی کلانتری 17",
  "instagram": "https://www.instagram.com/delpasand.restaurant?evlk=MXJoMjFnYXlmc3c0ZA==",
  "currency": "تومان",
  "color": "#df910c",
@@ -184,14 +184,16 @@ window.MENU = {
    ]
   },
   {
-   "name": "نوشیدنی",
+   "name": "اضافات",
    "items": [
     {
-     "name": "دوغ",
+     "name": "زیتون",
      "desc": "",
-     "price": 35000,
-     "image": "",
-     "available": true
+     "price": 500000,
+     "image": "media/my9zb1b3jl380.jpg",
+     "available": true,
+     "images": [],
+     "sizes": []
     },
     {
      "name": "نوشابه",
@@ -224,7 +226,8 @@ window.MENU = {
   "priceColor": "#df910c",
   "card": "#231f1f",
   "justifyDesc": false,
-  "imageSize": 80
+  "imageSize": 80,
+  "navStyle": "pills"
  },
  "logo": "media/my47vaam2rd7p.png",
  "banner": "media/my47vabc6dvnt.jpg",
