@@ -384,7 +384,7 @@ window.MENU = {
   "title": "رستوران دلپسند",
   "titleSize": 121,
   "showText": false,
-  "seconds": 2,
+  "seconds": 1,
   "bgImage": "media/mya47umafxmrp.jpg",
   "shade": 76
  },
