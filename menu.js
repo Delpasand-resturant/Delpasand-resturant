@@ -323,7 +323,7 @@ window.MENU = {
   "bg": "#141414",
   "ink": "#f3efe6",
   "mute": "#a8a196",
-  "shade": 75,
+  "shade": 79,
   "fontSize": 16,
   "headerSize": "m",
   "align": "center",
