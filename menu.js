@@ -366,7 +366,8 @@ window.MENU = {
   "badges": true,
   "footerText": false,
   "whatsapp": false,
-  "telegram": false
+  "telegram": false,
+  "hours": false
  },
  "slides": [],
  "slider": {},
