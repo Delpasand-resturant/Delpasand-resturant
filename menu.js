@@ -11,25 +11,79 @@ window.MENU = {
    "name": "کباب",
    "items": [
     {
-     "name": "چلو کباب کوبیده",
-     "desc": "دو سیخ کوبیده، برنج ایرانی، گوجه کبابی، پیاز\n\n",
-     "price": 500000,
-     "image": "media/my9adgga8l5b3.jpg",
+     "name": "کباب میکس دلپسند",
+     "desc": "سینی از انوا شیشلیک، جوجه کباب با استخوان و کوبیده",
+     "price": 5100000,
+     "image": "media/my9yd8hhqglfq.jpg",
+     "available": true,
+     "images": [],
+     "sizes": []
+    },
+    {
+     "name": "فیله سلطانی",
+     "desc": "شیشلیک بدون استخوان",
+     "price": 2600000,
+     "image": "media/my9yeycay24hi.jpg",
+     "available": true,
+     "images": [],
+     "sizes": []
+    },
+    {
+     "name": "پیرزولا",
+     "desc": "شیشلیک با استخوان با چربی",
+     "price": 2400000,
+     "image": "media/my9yjdxt2vs10.jpg",
+     "available": true,
+     "images": [],
+     "sizes": []
+    },
+    {
+     "name": "قوش باشی",
+     "desc": "شیشلیک با استخوان بدون چربی",
+     "price": 2400000,
+     "image": "media/my9yjszpp59d2.jpg",
      "available": true,
      "oldPrice": 0,
-     "tag": "آیتم پرفروش",
+     "tag": "",
      "hidden": false,
      "images": [],
      "sizes": []
     },
     {
+     "name": "شیشلیک بختیاری",
+     "desc": "",
+     "price": 1900000,
+     "image": "media/my9yl3h35o06q.jpg",
+     "available": true,
+     "images": [],
+     "sizes": []
+    },
+    {
      "name": "فیله جوجه",
-     "desc": "سینه مرغ زعفرانی، گوجه کبابی، لیمو، فلفل و سبزی خوردنی",
+     "desc": "",
      "price": 900000,
-     "image": "media/my9963vynd6n8.jpg",
+     "image": "media/my9y7e6dam3wu.jpg",
      "available": true,
      "oldPrice": 0,
-     "tag": "آیتم پرفروش",
+     "tag": "",
+     "images": [],
+     "sizes": []
+    },
+    {
+     "name": "جوجه کباب با استخوان",
+     "desc": "",
+     "price": 1050000,
+     "image": "media/my9ynfal9p7uo.jpg",
+     "available": true,
+     "images": [],
+     "sizes": []
+    },
+    {
+     "name": "کباب کوبیده",
+     "desc": "",
+     "price": 500000,
+     "image": "media/my9yr0hmv6xto.jpg",
+     "available": true,
      "images": [],
      "sizes": []
     }
@@ -44,7 +98,7 @@ window.MENU = {
      "name": "آبگوشت ماهیچه\n( 2 نفره )",
      "desc": "",
      "price": 2100000,
-     "image": "media/my99y40vl8dln.jpg",
+     "image": "media/my9y3lij8xkn8.jpg",
      "available": true,
      "images": [],
      "sizes": []
@@ -53,7 +107,7 @@ window.MENU = {
      "name": "آبگوشت تنوری",
      "desc": "",
      "price": 950000,
-     "image": "media/my9a264he6rjc.jpg",
+     "image": "media/my9y4cjnx165p.jpg",
      "available": true,
      "images": [],
      "sizes": []
@@ -62,7 +116,7 @@ window.MENU = {
      "name": "تاوا کبابی",
      "desc": "",
      "price": 900000,
-     "image": "media/my9a30s7tqhne.jpg",
+     "image": "media/my9y4vgxpg2fs.jpg",
      "available": true,
      "images": [],
      "sizes": []
