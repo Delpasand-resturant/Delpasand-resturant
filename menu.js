@@ -202,7 +202,8 @@ window.MENU = {
      "image": "",
      "available": true
     }
-   ]
+   ],
+   "layout": "list"
   }
  ],
  "theme": {
@@ -256,21 +257,7 @@ window.MENU = {
   "whatsapp": false,
   "telegram": false
  },
- "slides": [
-  {
-   "on": false,
-   "title": "تخفیف ویژه 🎉",
-   "text": "همین هفته؛ جزئیات را بپرسید.",
-   "bg": "#c2571a"
-  },
-  {
-   "on": false,
-   "title": "نوروزتان پیروز 🌱",
-   "text": "سالی پر از سلامتی و شادی برایتان آرزو می‌کنیم.",
-   "bg": "#2f6b4f",
-   "media": "media/my48frplctxmp.jpg"
-  }
- ],
+ "slides": [],
  "slider": {},
  "popup": {},
  "effect": {
@@ -278,5 +265,9 @@ window.MENU = {
  },
  "wifi": {},
  "open": {},
- "map": "https://nshn.ir/d5_bAzNuICOlRk"
+ "map": "https://nshn.ir/d5_bAzNuICOlRk",
+ "sp": {},
+ "nb": {},
+ "texts": {},
+ "fontScale": {}
 };
