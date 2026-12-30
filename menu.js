@@ -341,7 +341,7 @@ window.MENU = {
   "priceSide": "flow",
   "alignNotice": "center"
  },
- "logo": "media/my47vaam2rd7p.png",
+ "logo": "media/mya3g0j9ntqoh.png",
  "banner": "media/my47vabc6dvnt.jpg",
  "notice": "رستوران روزهای شنبه تعطیل می‌باشد!",
  "footerText": "",
@@ -377,7 +377,16 @@ window.MENU = {
  "wifi": {},
  "open": {},
  "map": "https://nshn.ir/d5_bAzNuICOlRk",
- "sp": {},
+ "sp": {
+  "every": true,
+  "roundLogo": true,
+  "title": "رستوران دلپسند",
+  "titleSize": 121,
+  "showText": false,
+  "seconds": 2,
+  "bgImage": "media/mya47umafxmrp.jpg",
+  "shade": 45
+ },
  "nb": {
   "pos": "top",
   "bg": "#000000",
