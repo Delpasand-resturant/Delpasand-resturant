@@ -203,7 +203,7 @@ window.MENU = {
      "available": true
     }
    ],
-   "layout": "list"
+   "layout": "classic"
   }
  ],
  "theme": {
