@@ -12,7 +12,7 @@ window.MENU = {
    "items": [
     {
      "name": "کباب میکس دلپسند",
-     "desc": "سینی از انوا شیشلیک، جوجه کباب با استخوان و کوبیده",
+     "desc": "سینی از انواع شیشلیک، جوجه کباب با استخوان و کوبیده",
      "price": 5100000,
      "image": "media/my9yd8hhqglfq.jpg",
      "available": true,
@@ -21,7 +21,7 @@ window.MENU = {
     },
     {
      "name": "فیله سلطانی",
-     "desc": "شیشلیک بدون استخوان",
+     "desc": "شیشلیک بدون استخوان\n\n­­­­­­­­­­­­­­­­",
      "price": 2600000,
      "image": "media/my9yeycay24hi.jpg",
      "available": true,
@@ -80,7 +80,7 @@ window.MENU = {
     },
     {
      "name": "کباب کوبیده",
-     "desc": "",
+     "desc": "­­­­­­­­­­­­­­­­",
      "price": 500000,
      "image": "media/my9yr0hmv6xto.jpg",
      "available": true,
@@ -105,7 +105,7 @@ window.MENU = {
     },
     {
      "name": "آبگوشت تنوری",
-     "desc": "",
+     "desc": "­­­­­­­­­­­­­­­­",
      "price": 950000,
      "image": "media/my9y4cjnx165p.jpg",
      "available": true,
@@ -131,7 +131,7 @@ window.MENU = {
    "items": [
     {
      "name": "چلو برگ مخصوص",
-     "desc": "250 گرم گوشت",
+     "desc": "250 گرم گوشت\n­­­­­­­­­­­­­­­­",
      "price": 2300000,
      "image": "media/my9yt4p1jgu98.jpg",
      "available": true,
@@ -149,7 +149,7 @@ window.MENU = {
     },
     {
      "name": "چلو جوجه مخصوص",
-     "desc": "250 گرم گوشت",
+     "desc": "250 گرم گوشت\n­­­­­­­­­­­­­­­­",
      "price": 1050000,
      "image": "media/my9yvafu6jkbf.jpg",
      "available": true,
@@ -176,7 +176,7 @@ window.MENU = {
     },
     {
      "name": "چلو ماهی قزل‌آلا",
-     "desc": "",
+     "desc": "­­­­­­­­­­­­­­­­\n­­­­­­­­­­­­­­­­",
      "price": 1350000,
      "image": "media/my9z1l0q0u4x3.jpg",
      "available": true,
@@ -205,7 +205,7 @@ window.MENU = {
      "available": true
     }
    ],
-   "layout": "classic"
+   "layout": "list"
   }
  ],
  "theme": {
