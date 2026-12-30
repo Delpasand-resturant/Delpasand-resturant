@@ -122,7 +122,8 @@ window.MENU = {
      "sizes": []
     }
    ],
-   "hidden": false
+   "hidden": false,
+   "image": ""
   },
   {
    "name": "چلوکباب",
@@ -190,7 +191,7 @@ window.MENU = {
      "name": "زیتون",
      "desc": "",
      "price": 500000,
-     "image": "media/my9zb1b3jl380.jpg",
+     "image": "",
      "available": true,
      "images": [],
      "sizes": []
@@ -228,7 +229,8 @@ window.MENU = {
   "card": "#231f1f",
   "justifyDesc": false,
   "imageSize": 80,
-  "navStyle": "pills"
+  "navStyle": "pills",
+  "priceSide": "center"
  },
  "logo": "media/my47vaam2rd7p.png",
  "banner": "media/my47vabc6dvnt.jpg",
@@ -269,5 +271,8 @@ window.MENU = {
  "sp": {},
  "nb": {},
  "texts": {},
- "fontScale": {}
+ "fontScale": {
+  "tagline": 95,
+  "name": 94
+ }
 };
