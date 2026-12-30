@@ -1,7 +1,7 @@
 window.MENU = {
  "name": "منوی رستوران دلپسند",
  "tagline": "­­­­­­­­­­­­­­­­\nبه رستوران دلپسند خوش آمدید\nسفارش خود را انتخاب کرده و به گارسون اعلام بفرمایید",
- "phone": "04133133666 - 04133323666",
+ "phone": "04133133666",
  "address": "تبریز، ولیعصر، خیابان معلم، فلکه بارنج، روبروی کلانتری 17",
  "instagram": "https://www.instagram.com/delpasand.restaurant?evlk=MXJoMjFnYXlmc3c0ZA==",
  "currency": "تومان",
