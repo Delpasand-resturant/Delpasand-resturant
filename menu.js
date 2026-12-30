@@ -1,6 +1,6 @@
 window.MENU = {
  "name": "منوی رستوران دلپسند",
- "tagline": "به رستوران دلپسند خوش آمدید\nسفارش خود را انتخاب کرده و به گارسون اعلام بفرمایید",
+ "tagline": "­­­­­­­­­­­­­­­­\nبه رستوران دلپسند خوش آمدید\nسفارش خود را انتخاب کرده و به گارسون اعلام بفرمایید",
  "phone": "04133133666 - 04133323666",
  "address": "تبریز، ولیعصر، خیابان معلم، فلکه بارنج، روبروی کلانتری 17",
  "instagram": "https://www.instagram.com/delpasand.restaurant?evlk=MXJoMjFnYXlmc3c0ZA==",
@@ -379,18 +379,19 @@ window.MENU = {
  "map": "https://nshn.ir/d5_bAzNuICOlRk",
  "sp": {},
  "nb": {
-  "pos": "below",
+  "pos": "top",
   "bg": "#000000",
   "image": "",
-  "shade": 2,
-  "speed": 12,
+  "shade": 0,
+  "speed": 11,
   "hideAfter": 0,
-  "pad": 3,
+  "pad": 0,
   "close": false
  },
  "texts": {},
  "fontScale": {
   "tagline": 95,
-  "name": 94
+  "name": 94,
+  "notice": 84
  }
 };
