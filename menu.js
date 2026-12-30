@@ -228,7 +228,7 @@ window.MENU = {
   "priceColor": "#df910c",
   "card": "#231f1f",
   "justifyDesc": false,
-  "imageSize": 80,
+  "imageSize": 75,
   "navStyle": "pills",
   "priceSide": "center"
  },
